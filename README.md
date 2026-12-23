@@ -1,19 +1,20 @@
 # Coding Mikasa
 
-A single-page creative coding reel built with HTML Canvas and the Web Audio API.
+Halaman sambutan Mikasa Wireless, dibuka setelah pelanggan berhasil login Wi-Fi.
 
-## Preview
+- Langit dan sapaan mengikuti jam di HP.
+- Mikasa bisa diketuk, syalnya bisa diusap.
+- Level XP dibaca dari `https://mikasa-xp.mauliyadi-hamsa.workers.dev/xp`. Bila server tidak terjangkau, bagian XP disembunyikan.
 
-Open [index.html](./index.html) in a modern browser, or enable GitHub Pages to publish it.
+Versi lama (film coding 20 detik) masih ada di riwayat git, commit `76671b4`.
 
 ## Project structure
 
 ```
 .
-├── .github/
-│   └── workflows/
-│       └── pages.yml
-├── .gitignore
+├── .github/workflows/
+├── fonts/        (Knewave dan Fredoka, lisensi SIL OFL)
+├── img/
 ├── index.html
 └── README.md
 ```
@@ -24,7 +25,7 @@ No build step or package manager is required.
 
 1. Clone this repository.
 2. Open `index.html` in a modern browser.
-3. Interact with the page to enable audio. Browsers require a user gesture before audio playback.
+3. Tap Mikasa to hear sound. Browsers require a user gesture before audio playback.
 
 For a local HTTP server, run:
 
@@ -46,6 +47,6 @@ In GitHub, open **Settings → Pages** and set **Build and deployment → Source
 - Canvas 2D API
 - CSS
 - Web Audio API
-- Google Fonts (Anton and JetBrains Mono)
+- Local fonts, no CDN
 
 There is no framework, dependency installation, or compilation step.
