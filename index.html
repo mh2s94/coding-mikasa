@@ -4,23 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mikasa Wireless</title>
-<meta name="description" content="Kamu sudah online di Mikasa Wireless. Tonton Selancar Galaksi, film 15 detik, lalu pilih mau ke mana.">
-<meta name="theme-color" content="#04040c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304040c'/%3E%3Cg fill='none' stroke-width='3' stroke-linecap='round'%3E%3Cpath stroke='%23a98cff' d='M5.500 14a15 15 0 0 1 21 0'/%3E%3Cpath stroke='%23ff7c66' d='M10.300 18.800a8.200 8.200 0 0 1 11.400 0'/%3E%3C/g%3E%3Ccircle cx='16' cy='24' r='2.500' fill='%23ffcf86'/%3E%3C/svg%3E">
-<link rel="preload" as="font" type="font/woff2" href="urbanist.woff2" crossorigin>
+<meta name="description" content="Kamu sudah online di Mikasa Wireless. Tonton film 15 detik, lalu pilih mau ke mana.">
+<meta name="theme-color" content="#04040a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304040a'/%3E%3Cg fill='none' stroke-width='3' stroke-linecap='round'%3E%3Cpath stroke='%23a98cff' d='M5.500 14a15 15 0 0 1 21 0'/%3E%3Cpath stroke='%23ff7c66' d='M10.300 18.800a8.200 8.200 0 0 1 11.400 0'/%3E%3C/g%3E%3Ccircle cx='16' cy='24' r='2.500' fill='%23ffcf86'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="jbmono.woff2" crossorigin>
 <style>
-@font-face{font-family:Ur;src:url(urbanist.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--bg:#04040c;--ink:#fff7ea;--line:#6b6480;--gold:#ffcf86;--r:18px;--panel:rgba(10,9,24,.62)}
+@font-face{font-family:Jb;src:url(jbmono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{--bg:#04040a;--ink:#fff3e0;--redup:#b9b1cf;--line:#4a4266;--gold:#ffc873;--r:10px;--panel:#0b0a16e6}
 *{box-sizing:border-box;margin:0;padding:0}
 html{height:100%;background:var(--bg);-webkit-text-size-adjust:100%}
-body{height:100vh;height:100svh;min-height:470px;overflow:hidden;position:relative;background:var(--bg);color:var(--ink);font:600 16px/1.250 Ur,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{height:100vh;height:100svh;min-height:470px;overflow:hidden;position:relative;background:var(--bg);color:var(--ink);font:600 15px/1.25 Jb,ui-monospace,monospace;-webkit-tap-highlight-color:transparent}
 canvas{position:absolute;top:0;left:0;width:100%;height:100%;display:block;opacity:0}
 .main canvas{opacity:1}
-/* menunggu: titik emas berkeliling, seperti galaksi portal */
-.tunggu{position:absolute;left:50%;top:44%;width:46px;height:46px;margin:-23px;animation:kitar 1.100s linear infinite}
-.tunggu i{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.500px;border-radius:50%;background:var(--gold);transform:rotate(calc(var(--i)*120deg)) translateX(18px)}
-.tunggu i:nth-child(2){background:#a98cff}.tunggu i:nth-child(3){background:#ff7c66}
-@keyframes kitar{to{transform:rotate(1turn)}}
+/* menunggu: kursor berkedip */
+.tunggu{position:absolute;left:50%;top:44%;width:22px;height:44px;margin:-22px -11px;background:var(--gold);animation:kedip .9s steps(1) infinite}
+@keyframes kedip{55%{opacity:0}}
 .main .tunggu,.diam .tunggu{display:none}
 .diam{background:var(--bg) url(akhir.jpg) center 0/cover no-repeat}
 .diam canvas{display:none}
@@ -29,33 +27,30 @@ button{border:0;cursor:pointer;background:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [hidden]{display:none!important}
-
-/* selama film */
 #saat{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:2;display:flex;justify-content:space-between;gap:10px;padding:0 14px}
-#saat button{height:46px;padding:0 16px;border-radius:12px;background:rgba(15,10,22,.720);display:flex;align-items:center;gap:9px;font-weight:700}
-#saat svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
+#saat button{height:46px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:9px;font-size:14px}
+#saat svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #lewati{margin-left:auto}
-
-/* sesudah film: tombol yang sama dengan portal */
-#tuju{position:absolute;z-index:3;left:50%;bottom:0;width:min(88vw,390px);transform:translateX(-50%);padding-bottom:max(8px,env(safe-area-inset-bottom));visibility:hidden;opacity:0}
-.usai #tuju{visibility:visible;opacity:1;transition:opacity .450s}
-#tuju>*{transform:translateY(26px);transition:transform .650s cubic-bezier(.2,.9,.25,1)}
+#tuju{position:absolute;z-index:3;left:50%;bottom:0;width:min(88vw,400px);transform:translateX(-50%);padding-bottom:max(8px,env(safe-area-inset-bottom));visibility:hidden;opacity:0}
+.usai #tuju{visibility:visible;opacity:1;transition:opacity .25s}
+#tuju>*{transform:translateY(26px);transition:transform .4s cubic-bezier(.16,1,.3,1)}
 .usai #tuju>*{transform:none}
-.mulai{height:58px;display:flex;align-items:center;justify-content:center;border-radius:var(--r);background:var(--gold);color:#1b1023;font-size:19px;font-weight:800}
+.mulai{height:56px;display:flex;align-items:center;justify-content:center;border-radius:var(--r);background:var(--gold);color:#160f04;font-size:18px;font-weight:800}
 .pilih{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;list-style:none}
-.pilih a{height:52px;display:flex;align-items:center;justify-content:center;border:1.500px solid var(--line);border-radius:var(--r);background:var(--panel);font-size:17px;font-weight:700}
-.mulai:active,.pilih a:active{scale:.970}
-@media(hover:hover){.mulai:hover{background:#ffdca6}.pilih a:hover{border-color:var(--gold)}}
-.kaki{display:flex;justify-content:space-between;align-items:center;margin-top:2px;color:#cbc3da;font-size:15px}
-.kaki button,.kaki a{height:44px;padding:0 4px;display:flex;align-items:center}
-@media(max-height:600px) and (orientation:portrait){.mulai{height:52px}.pilih a{height:46px}}
-@media(orientation:landscape){body{min-height:300px}#tuju{left:auto;right:6vw;bottom:50%;width:min(34vw,390px);transform:translateY(50%);padding:0}.pilih a{height:clamp(44px,8.500vh,54px)}.kaki{font-size:14px}}
+.pilih a{height:50px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--w,var(--line));border-radius:var(--r);background:var(--panel)}
+.pilih li:nth-child(1){--w:#ff7a62}.pilih li:nth-child(2){--w:#74bcff}.pilih li:nth-child(3){--w:#ff5c96}.pilih li:nth-child(4){--w:#7df0c0}
+.mulai:active,.pilih a:active{scale:.97}
+@media(hover:hover){.mulai:hover{background:#ffd898}.pilih a:hover{background:#1a1730}}
+.kaki{display:flex;justify-content:space-between;align-items:center;margin-top:2px;color:var(--redup);font-size:13px;font-weight:500}
+.kaki button,.kaki a{white-space:nowrap;height:44px;padding:0 2px;display:flex;align-items:center}
+@media(max-height:600px) and (orientation:portrait){.mulai{height:50px}.pilih a{height:46px}}
+@media(orientation:landscape){body{min-height:300px}#tuju{left:auto;right:6vw;bottom:50%;width:min(36vw,400px);transform:translateY(50%);padding:0}.pilih a{height:clamp(44px,8.5vh,54px)}.kaki{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.tunggu{animation:none}#tuju,#tuju>*{transition:none!important}}
 </style>
 </head>
 <body>
-<h1 class="sr">Mikasa Wireless. Kamu sudah online, selamat berselancar.</h1>
-<div class="tunggu" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>
+<h1 class="sr">Mikasa Wireless. Kamu sudah online.</h1>
+<div class="tunggu" aria-hidden="true"></div>
 <canvas id="layar" aria-hidden="true"></canvas>
 <div id="saat" hidden>
   <button id="suara" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500l5 4.200V5.300l-5 4.200z"/><path d="M16 9a4.300 4.300 0 0 1 0 6M18.500 6.300a8 8 0 0 1 0 11.400"/></svg>Putar dengan suara</button>
