@@ -2,51 +2,32 @@
 
 Halaman sambutan Mikasa Wireless, dibuka setelah pelanggan berhasil login Wi-Fi.
 
-- Langit dan sapaan mengikuti jam di HP.
-- Mikasa bisa diketuk, syalnya bisa diusap.
-- Level XP dibaca dari `https://mikasa-xp.mauliyadi-hamsa.workers.dev/xp`. Bila server tidak terjangkau, bagian XP disembunyikan.
+**Selancar Galaksi**: film 3D 15 detik, sambungan dari portal login Galaksi, lalu tombol menuju internet.
 
-Versi lama (film coding 20 detik) masih ada di riwayat git, commit `76671b4`.
+- Film berputar otomatis tanpa suara. Tombol "Putar dengan suara" mengulang dengan musik.
+- Semua gambar dan suara dibuat dari kode (WebGL2 dan Web Audio). Tidak ada CDN.
+- Mutu gambar turun sendiri di HP yang lambat.
+- HP tanpa WebGL2 menampilkan `akhir.jpg` dan tombol.
 
-## Project structure
+Versi lama ada di riwayat git: halaman maskot Mikasa (`9256d44`) dan film coding 20 detik (`76671b4`).
+
+## Berkas
 
 ```
-.
-├── .github/workflows/
-├── fonts/        (Knewave dan Fredoka, lisensi SIL OFL)
-├── img/
-├── index.html
-└── README.md
+index.html          halaman dan tombol
+film.js             mesin gambar, adegan, musik, pemutar
+urbanist.woff2      huruf Urbanist (lisensi di LISENSI-huruf.txt)
+akhir.jpg           gambar cadangan
 ```
 
-## Run locally
-
-No build step or package manager is required.
-
-1. Clone this repository.
-2. Open `index.html` in a modern browser.
-3. Tap Mikasa to hear sound. Browsers require a user gesture before audio playback.
-
-For a local HTTP server, run:
+## Menjalankan di komputer
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit http://localhost:8000.
+Buka http://localhost:8000.
 
-## Deploy with GitHub Pages
+## Deploy
 
-The included workflow publishes the repository root when changes are pushed to `main`.
-
-In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Subsequent pushes to `main` will deploy automatically.
-
-## Tech stack
-
-- HTML5
-- Canvas 2D API
-- CSS
-- Web Audio API
-- Local fonts, no CDN
-
-There is no framework, dependency installation, or compilation step.
+Setiap push ke `main` diterbitkan ke GitHub Pages oleh `.github/workflows/pages.yml`.
